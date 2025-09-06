@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Based Image Search</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff6ec4, #7873f5, #4ade80);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      color: white;
+      cursor: pointer;
+      margin: 10px 0;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #spoken-text {
+      margin: 15px 0;
+      font-size: 1.2rem;
+      color: #ffe4e1;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎤 Voice Image Search</h1>
+  <button id="start">🎙️ Speak to Search</button>
+  <p id="spoken-text">Say something...</p>
+  <div id="image-results" class="gallery"></div>
+
+  <script>
+    const accessKey = "V_x-nhPeeSuCJXVlG5w68rPQW8lPF564rZ--lFNTAmY"; // your Unsplash key
+    const startBtn = document.getElementById("start");
+    const spokenText = document.getElementById("spoken-text");
+    const resultsDiv = document.getElementById("image-results");
+
+    let recognition;
+    if ('webkitSpeechRecognition' in window) {
+      recognition = new webkitSpeechRecognition();
+    } else if ('SpeechRecognition' in window) {
+      recognition = new SpeechRecognition();
+    }
+
+    if (recognition) {
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = "en-US";
+
+      recognition.onresult = async (event) => {
+        const transcript = event.results[0][0].transcript;
+        spokenText.textContent = "You said: " + transcript;
+        fetchImages(transcript);
+      };
+
+      startBtn.addEventListener("click", () => {
+        spokenText.textContent = "Listening...";
+        recognition.start();
+      });
+    } else {
+      spokenText.textContent = "Speech recognition not supported in this browser.";
+    }
+
+    async function fetchImages(query) {
+      resultsDiv.innerHTML = "<p>Loading images...</p>";
+      try {
+        const res = await fetch(
+          `https://api.unsplash.com/search/photos?query=${query}&per_page=12&client_id=${accessKey}`
+        );
+        const data = await res.json();
+        resultsDiv.innerHTML = "";
+        if (data.results.length > 0) {
+          data.results.forEach(photo => {
+            const img = document.createElement("img");
+            img.src = photo.urls.small;
+            resultsDiv.appendChild(img);
+          });
+        } else {
+          resultsDiv.innerHTML = "<p>No images found.</p>";
+        }
+      } catch (err) {
+        resultsDiv.innerHTML = "<p>Error fetching images.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+

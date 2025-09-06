@@ -1,0 +1,75 @@
+/* Add a full-page gradient background */
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+
+  /* Gradient background */
+  background: linear-gradient(135deg, #ff6a00, #ee0979, #2193b0, #6dd5ed);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+/* Gradient animation */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  color: white;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+  border: none;
+  background: #ffffff;
+  color: #333;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 20px 0;
+  transition: transform 0.2s ease, background 0.3s ease;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+}
+
+button:hover {
+  background: #f1f1f1;
+  transform: scale(1.05);
+}
+
+#spoken-text {
+  font-size: 18px;
+  color: white;
+  margin-top: 10px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0px 6px 10px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+.gallery p {
+  font-size: 14px;
+  color: white;
+}
+
+
